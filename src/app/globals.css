@@ -2,25 +2,78 @@
 
 :root {
   --background: #ffffff;
-  --foreground: #171717;
+  --foreground: #111723;
+  --surface: #ffffff;
+  --brand-primary: #8101c2;
+  --brand-ink: #111723;
+  --brand-white: #ffffff;
+  --brand-muted: #555557;
+  --brand-border: #e7e8ee;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-brand-primary: var(--brand-primary);
+  --color-brand-ink: var(--brand-ink);
+  --color-brand-white: var(--brand-white);
+  --color-brand-muted: var(--brand-muted);
+  --color-brand-border: var(--brand-border);
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
 }
 
 @media (prefers-color-scheme: dark) {
   :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+    --background: #111723;
+    --foreground: #ffffff;
+    --surface: #111723;
+    --brand-primary: #9f3bd2;
+    --brand-ink: #ffffff;
+    --brand-white: #ffffff;
+    --brand-muted: #555557;
+    --brand-border: rgba(255, 255, 255, 0.14);
   }
+}
+
+html {
+  scroll-behavior: smooth;
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-geist-sans), Arial, Helvetica, sans-serif;
+}
+
+a,
+button {
+  transition:
+    color 200ms ease,
+    background-color 200ms ease,
+    border-color 200ms ease,
+    transform 200ms ease,
+    box-shadow 200ms ease;
+}
+
+::selection {
+  background: var(--brand-primary);
+  color: var(--brand-white);
+}
+
+@keyframes carousel-copy-enter {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.carousel-copy-enter {
+  animation: carousel-copy-enter 700ms ease-out;
 }
